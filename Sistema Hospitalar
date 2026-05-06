@@ -1,0 +1,80 @@
+class Pessoa:
+    def __init__(self, nome, idade, cpf):
+        self.nome = nome
+        self.idade = idade
+        self.cpf = cpf
+    def mostrar_dados(self):
+        print(f"\n Nome: {self.nome}")
+        print(f"\n Idade: {self.idade}")
+        print(f"\n CPF: {self.cpf}")
+class Paciente(Pessoa):
+    def __init__(self, nome, idade, cpf, prontuario, convenio):
+        super().__init__(nome, idade, cpf)
+        self.prontuario = prontuario
+        self.convenio = convenio 
+        
+    def verificar_idade(self):
+        if self.idade < 18:
+            print("Menor de idade")
+        else:
+            print("Maior de idade")   
+class Medico(Pessoa):
+    def __init__(self, nome, idade, cpf, crm, especialidade):
+        super().__init__(nome, idade, cpf)
+        self.crm = crm
+        self.especialidade = especialidade
+    def exibir_atividade(self):
+        print(f"\n CRM: {self.crm}")
+        print(f"\n especialidade: {self.especialidade}")    
+class Consulta:
+    def __init__(self, data, valor, paciente, medico):
+        self.data = data
+        self.paciente = paciente
+        self.medico = medico
+        if valor <= 0:
+            raise ValueError("ERRO: valor da consulta não pode ser zero ou negativo!")
+        else:
+            self.valor = valor   
+    def detalhes_consulta(self):
+        print("\n" + "="*30)
+        print("Recebimento de Consulta")   
+        print("="*30)
+        print(f"\n Data: {self.data}")
+        print(f"\n Valor: {self.valor:.2f}")
+        print(f"\n MÉDICO: ")
+        self.medico.mostrar_dados()
+        self.medico.exibir_atividade()   
+        print(f"\n Paciente")
+        self.paciente.mostrar_dados()
+        self.paciente.verificar_idade()
+print("-----------SISTEMA HOSPITALAR-----------")  
+#Casdatro Médico
+print("----Cadastro Médico----")
+nome_med = input("Nome Completo: ") 
+idade = int(input("Idade: "))
+cpf = input("Digite seu CPF: ")
+crm = input("Número do CRM: ")
+esp = input("Especialidade: ")
+dr = Medico(nome_med, idade, cpf, crm, esp)
+#Cadastro Paciente 
+print("----Cadastro Paciente----")
+nome = input("Nome Completo: ")
+idade = int(input("Idade: "))
+cpf = input("Digite seu CPF: ")
+pront = input("N° do prontuário: ")
+conv = input("Convênio: ")
+pac = Paciente(nome, idade, cpf, pront, conv)
+#Marcar Consulta
+print("----AGENDAMENTO----")
+data = input("Data de Agendamento: ")
+try:
+    valor = float(input("Taxa de Pagamento: R$ "))
+    consulta = Consulta(data, valor, pac, dr)
+    consulta.detalhes_consulta()
+    
+except ValueError as erro:
+    print(erro)
+    print("Consulta não realizada")
+        
+    
+    
